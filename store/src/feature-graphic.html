@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #0F766E 0%, #0B5F55 55%, #064E3B 100%);
+  }
+  .glow { position: absolute; border-radius: 50%; background: #fff; }
+  .glow.a { width: 620px; height: 620px; right: -170px; top: -260px; opacity: .05; }
+  .glow.b { width: 380px; height: 380px; left: -150px; bottom: -220px; opacity: .04; }
+
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 10px 24px rgba(2,44,34,.35); }
+  .brand span { font-size: 52px; font-weight: 800; letter-spacing: -1px; }
+  h1 { margin: 30px 0 0; font-size: 42px; line-height: 1.12; font-weight: 800; letter-spacing: -.8px; }
+  h1 em { font-style: normal; color: #FBBF24; }
+  p { margin: 16px 0 0; font-size: 21px; line-height: 1.4; font-weight: 500; color: #CCFBF1; max-width: 450px; }
+
+  .art { position: absolute; right: 30px; top: 0; width: 460px; height: 500px; }
+</style>
+</head>
+<body>
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+
+  <div class="copy">
+    <div class="brand"><img src="../../assets/icon.png" alt=""><span>BudIT</span></div>
+    <h1>Budget to payday.<br><em>Keep it private.</em></h1>
+    <p>Track mobile money, cash and savings groups. Your records stay on your phone.</p>
+  </div>
+
+  <svg class="art" viewBox="0 0 460 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D1FAE5"/>
+      </linearGradient>
+      <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/>
+      </linearGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#022C22" flood-opacity="0.35"/>
+      </filter>
+    </defs>
+
+    <!-- Bars and trend, from the app icon -->
+    <g filter="url(#sh)" fill="url(#bar)">
+      <rect x="40"  y="300" width="66" height="130" rx="16"/>
+      <rect x="128" y="240" width="66" height="190" rx="16"/>
+      <rect x="216" y="180" width="66" height="250" rx="16"/>
+      <rect x="304" y="120" width="66" height="310" rx="16" opacity=".95"/>
+    </g>
+    <g filter="url(#sh)" fill="none" stroke="#FBBF24" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="40,250 150,170 230,205 365,75"/>
+      <polyline points="300,75 365,75 365,140"/>
+    </g>
+
+    <!-- Coins in a few of the currencies BudIT supports -->
+    <g filter="url(#sh)" font-family="'Plus Jakarta Sans','Segoe UI',sans-serif" font-weight="800" fill="#78350F" text-anchor="middle">
+      <g transform="translate(330 400)">
+        <circle r="58" fill="url(#coin)"/><circle r="45" fill="none" stroke="#B45309" stroke-width="5" opacity=".45"/>
+        <text y="17" font-size="50">₦</text>
+      </g>
+      <g transform="translate(225 438)">
+        <circle r="40" fill="url(#coin)"/><circle r="31" fill="none" stroke="#B45309" stroke-width="4" opacity=".45"/>
+        <text y="12" font-size="34">₵</text>
+      </g>
+      <g transform="translate(400 285)">
+        <circle r="34" fill="url(#coin)"/><circle r="26" fill="none" stroke="#B45309" stroke-width="4" opacity=".45"/>
+        <text y="8" font-size="22">KSh</text>
+      </g>
+    </g>
+  </svg>
+</body>
+</html>
