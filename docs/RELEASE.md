@@ -25,7 +25,8 @@ npx eas-cli@latest env:create --environment production --name EXPO_PUBLIC_REVENU
 npx eas-cli@latest env:create --environment production --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value goog_... --visibility sensitive
 ```
 
-Repeat with `--environment preview` and `--environment development`. Each build profile in
+Repeat with `--environment preview`. The `development` environment uses RevenueCat's Test Store
+key instead, and that key must never be added to `preview` or `production`. Each build profile in
 `eas.json` names its environment, so `eas build --profile production` picks up the production keys.
 To work locally with the same values: `npx eas-cli@latest env:pull --environment development`.
 
@@ -42,12 +43,31 @@ npx eas-cli@latest submit --profile production --platform all
 Use `--profile development` for a development build: it's needed to test the home-screen widget,
 Face ID / fingerprint unlock and database encryption, which Expo Go can't run.
 
-## 4. Over-the-air updates and code signing (not set up yet)
+## 4. Over-the-air updates
 
-BudIT doesn't use over-the-air updates today: every change ships as a store build, so there's no
-update channel that could be tampered with. If OTA updates are added later (`expo-updates` +
-`eas update`), turn on end-to-end code signing at the same time, so the app only runs updates
-signed with your own private key:
+JavaScript-only changes (screens, text, translations, fixes, the `EXPO_PUBLIC_` keys) can reach
+installed apps without a store build. Each build profile in `eas.json` has a channel: `preview`
+builds listen on `preview`, `production` builds (Play and App Store) on `production`.
+Development builds ignore channels.
+
+```sh
+npx eas-cli@latest update --channel production --environment production --message "What changed"
+```
+
+- `--environment` is required: it decides which Expo environment variables (the RevenueCat keys)
+  are compiled into the update. `.env` is not used.
+- Apps download an update in the background and run it on the next launch after that.
+- `runtimeVersion` uses the `fingerprint` policy, so an update only reaches builds with the same
+  native code. Adding or upgrading a library with native code, or changing native settings in
+  `app.json`, needs a new store build. To check whether a build can still take updates:
+  `npx eas-cli@latest fingerprint:compare --build-id <build id>`.
+- Publish to `preview` first and try it on a preview build before publishing to `production`.
+- Store rules still apply: an update may fix and improve the app, but not change what it is.
+
+### Code signing (not set up yet)
+
+Updates are currently trusted because they come from Expo over HTTPS. For stronger protection,
+turn on end-to-end code signing, so the app only runs updates signed with your own private key:
 
 ```sh
 npx expo-updates codesigning:generate --key-output-directory keys --certificate-output-directory certs --certificate-validity-duration-years 10 --certificate-common-name "BudIT"
@@ -57,7 +77,8 @@ npx eas-cli@latest update --private-key-path keys/private-key.pem
 
 - `keys/` is git-ignored. Keep the private key in a password manager; if it's lost, signed updates
   can't be published to existing installs.
-- Commit `certs/certificate.pem` and make a new store build so it's embedded in the app.
+- Commit `certs/certificate.pem` and make a new store build so it's embedded in the app. Builds
+  without the certificate keep accepting unsigned updates.
 - Expo Update code signing needs an Expo Production or Enterprise plan.
 
 ## 5. Before submitting
